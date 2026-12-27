@@ -1,0 +1,23 @@
+# Local credentials and environment-specific settings
+/.env
+/.env.*
+!/.env.example
+
+# Patient, donor, appointment, and staff uploads are local records
+/uploads/identity_proofs/*
+/uploads/appointment_documents/*
+/uploads/doctors/*
+/appointments/uploads/*
+/assets/uploads/*
+
+# Runtime output and temporary files
+/logs/*
+/tmp/*
+*.log
+
+# The former data-bearing SQL dump must never be committed
+/ayurvedam.sql
+/database/ayurvedam_infinityfree.sql
+
+# Installed local agent skill assets
+/.agent/skills/

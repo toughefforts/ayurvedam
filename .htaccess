@@ -1,0 +1,139 @@
+Options -Indexes
+RewriteEngine On
+
+# --------------------------------------------------
+# SECURITY
+# --------------------------------------------------
+RewriteRule (^|/)\.env(?:\..*)?$ - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+RewriteRule (^|/)\.git(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\.svn(?:/|$) - [F,L,NC]
+RewriteRule ^(?:config|includes|mail)/ - [F,L,NC]
+RewriteRule ^(?:database|logs|tmp)/ - [F,L,NC]
+# Management modules are loaded by the authenticated parent panels, not by direct URLs.
+RewriteRule ^(?:admin_management|patient_management|doctor_management|appointments/appointment_management|others/report_management)/ - [F,L,NC]
+RewriteRule ^(?:uploads|assets)/.*\.(?:php|phtml|phar)$ - [F,L,NC]
+RewriteRule ^uploads/(?:identity_proofs|appointment_documents)/ - [F,L,NC]
+RewriteRule ^assets/uploads/ - [F,L,NC]
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<FilesMatch "^(?:\..*|.*\.(?:sql|sqlite|db|bak|old|log)$|composer\.(?:json|lock)|package(?:-lock)?\.json|web\.config)$">
+    Require all denied
+</FilesMatch>
+
+# --------------------------------------------------
+# EXISTING FILES / DIRECTORIES
+# --------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# --------------------------------------------------
+# COMMON: hide .php (only when file exists)
+# --------------------------------------------------
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/]+)/?$ $1.php [L,NC]
+
+# --------------------------------------------------
+# HOSPITAL PAGES
+# --------------------------------------------------
+RewriteRule ^navbar/?$ hospital/navbar.php [L]
+RewriteRule ^about/?$ hospital/about.php [L]
+RewriteRule ^contact/?$ hospital/contact.php [L]
+RewriteRule ^services/?$ hospital/services.php [L]
+RewriteRule ^doctors/?$ hospital/doctors.php [L]
+RewriteRule ^mission/?$ hospital/mission.php [L]
+RewriteRule ^history/?$ hospital/history.php [L]
+RewriteRule ^diet_experts/?$ hospital/diet_experts.php [L]
+RewriteRule ^visiting_consultants/?$ hospital/visiting_consultants.php [L]
+
+# --------------------------------------------------
+# DEPARTMENTS
+# --------------------------------------------------
+RewriteRule ^ayurveda/?$ department/ayurveda.php [L]
+RewriteRule ^cardiology/?$ department/cardiology.php [L]
+RewriteRule ^emergency/?$ department/emergency.php [L]
+RewriteRule ^naturopathy/?$ department/naturopathy.php [L]
+RewriteRule ^neurology/?$ department/neurology.php [L]
+RewriteRule ^orthopedics/?$ department/orthopedics.php [L]
+RewriteRule ^panchakarma/?$ department/panchakarma.php [L]
+RewriteRule ^pediatrics/?$ department/pediatrics.php [L]
+RewriteRule ^physiotherapy/?$ department/physiotherapy.php [L]
+RewriteRule ^senior_doctors/?$ department/senior_doctors.php [L]
+RewriteRule ^junior_doctors/?$ department/junior_doctors.php [L]
+RewriteRule ^team/?$ department/team.php [L]
+RewriteRule ^therapists/?$ department/therapists.php [L]
+
+# --------------------------------------------------
+# WELLNESS
+# --------------------------------------------------
+RewriteRule ^mental_wellness/?$ wellness/mental_wellness.php [L]
+RewriteRule ^programs/?$ wellness/wellness_programs.php [L]
+
+# --------------------------------------------------
+# AUTH
+# --------------------------------------------------
+RewriteRule ^login/?$ auth/login.php [L]
+RewriteRule ^register/?$ auth/register.php [L]
+RewriteRule ^logout/?$ auth/logout.php [L]
+RewriteRule ^reception-login/?$ auth/reception_login.php [L]
+RewriteRule ^reception-logout/?$ auth/reception_logout.php [L]
+RewriteRule ^reception_login/?$ auth/reception_login.php [L]
+RewriteRule ^reception_logout/?$ auth/reception_logout.php [L]
+RewriteRule ^auth/reception-login/?$ auth/reception_login.php [L]
+RewriteRule ^auth/reception-logout/?$ auth/reception_logout.php [L]
+RewriteRule ^auth/reception_login/?$ auth/reception_login.php [L]
+RewriteRule ^auth/reception_logout/?$ auth/reception_logout.php [L]
+RewriteRule ^send-otp/?$ auth/send_otp.php [L]
+RewriteRule ^verify-otp/?$ auth/verify_otp.php [L]
+RewriteRule ^forgot-password/?$ auth/forgot_password.php [L]
+RewriteRule ^admin/?$ admin_panel.php [L,NC]
+RewriteRule ^admin-panel/?$ admin_panel.php [L,NC]
+RewriteRule ^admin_panel/?$ admin_panel.php [L,NC]
+RewriteRule ^reception_panel/?$ reception_panel.php [L]
+RewriteRule ^reception-panel/?$ reception_panel.php [L]
+RewriteRule ^auth/reception-panel/?$ reception_panel.php [L]
+RewriteRule ^auth/reception_panel/?$ reception_panel.php [L]
+
+# --------------------------------------------------
+# APPOINTMENT
+# --------------------------------------------------
+RewriteRule ^appointment/?$ appointments/appointment.php [L,QSA,NC]
+RewriteRule ^appointment/book/?$ appointments/book_appointment.php [L,QSA,NC]
+RewriteRule ^appointment/confirm/?$ appointments/confirm_appointment.php [L,QSA,NC]
+RewriteRule ^appointment/token/?$ appointments/generate_token.php [L,QSA,NC]
+RewriteRule ^appointment/in-patient/?$ appointments/in_patient.php [L,QSA,NC]
+RewriteRule ^appointment/submit/?$ appointments/submit_appointment.php [L,QSA,NC]
+
+# --------------------------------------------------
+# INQUIRY
+# --------------------------------------------------
+RewriteRule ^inquiry/?$ inquiry/inquiry.php [L]
+RewriteRule ^inquiry/reply/?$ inquiry/reply_inquiry.php [L]
+RewriteRule ^inquiry/search/?$ inquiry/search.php [L]
+
+# --------------------------------------------------
+# DONATION
+# --------------------------------------------------
+RewriteRule ^become_a_donor/?$ donation/become_a_donor.php [L]
+RewriteRule ^donation_form/?$ donation/donation_form.php [L]
+RewriteRule ^organ_donation/?$ donation/organ_donation.php [L]
+
+# --------------------------------------------------
+# DASH BOARD
+# --------------------------------------------------
+RewriteRule ^patient_dashboard/?$ dashboard/patient_dashboard.php [L]
+RewriteRule ^admin_dashboard/?$ admin_panel.php [L,NC]
+
+
+# --------------------------------------------------
+# MISC
+# --------------------------------------------------
+RewriteRule ^certifications/?$ misc/certifications.php [L]
+RewriteRule ^departments/?$ misc/departments.php [L]
+RewriteRule ^emergency/?$ misc/emergency.php [L]

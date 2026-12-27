@@ -1,0 +1,1445 @@
+/* =========================================
+   PROFESSIONAL FILE MANAGER MASTER CSS
+   Enhanced Layout + Feature Cards + Folder Preview + Dark Code Panel
+   Workspace actions full-width fixed + workspace text black + improved dark editor visibility
+   ========================================= */
+
+:root {
+    --fm-surface: var(--admin-panel, #fffaf0);
+    --fm-surface-2: #fffdf8;
+    --fm-surface-3: #fff8ea;
+    --fm-surface-4: #fff5e2;
+
+    --fm-border: rgba(199, 154, 50, 0.16);
+    --fm-border-strong: rgba(199, 154, 50, 0.34);
+    --fm-gold: var(--admin-gold, #c79a32);
+    --fm-gold-deep: var(--admin-gold-deep, #8f6218);
+    --fm-gold-soft: rgba(199, 154, 50, 0.12);
+
+    --fm-blue: #2563eb;
+    --fm-cyan: #0891b2;
+    --fm-green: #16a34a;
+    --fm-red: #dc2626;
+    --fm-purple: #7c3aed;
+    --fm-orange: #d97706;
+
+    --fm-text: #111111;
+    --fm-text-soft: #5f5b52;
+    --fm-muted: #786f61;
+
+    --fm-shadow-xs: 0 2px 8px rgba(79, 57, 18, 0.03);
+    --fm-shadow-sm: 0 4px 14px rgba(79, 57, 18, 0.05);
+    --fm-shadow-md: 0 10px 30px rgba(79, 57, 18, 0.08);
+    --fm-shadow-lg: 0 18px 42px rgba(79, 57, 18, 0.12);
+
+    /* dark code panel */
+    --fm-editor-bg: #0b1220;
+    --fm-editor-bg-2: #0f172a;
+    --fm-editor-bg-3: #111c31;
+    --fm-editor-top: #17233a;
+    --fm-editor-line: rgba(255, 255, 255, 0.07);
+    --fm-editor-border: rgba(255, 255, 255, 0.1);
+
+    --fm-editor-text: #eaf2fb;
+    --fm-editor-text-soft: #9bb0c5;
+    --fm-editor-accent: #f4c96b;
+    --fm-editor-blue: #67b7ff;
+    --fm-editor-green: #79e2a0;
+    --fm-editor-purple: #c792ea;
+    --fm-editor-orange: #ffb86b;
+    --fm-editor-red: #ff8a8a;
+    --fm-editor-cyan: #7cecff;
+    --fm-editor-yellow: #ffe28a;
+
+    --fm-editor-selection: rgba(244, 201, 107, 0.16);
+    --fm-editor-glow: 0 0 0 4px rgba(244, 201, 107, 0.1);
+    --fm-editor-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.02),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+        0 10px 24px rgba(5, 10, 18, 0.24);
+}
+
+/* =========================================
+   GLOBAL FILE MANAGER WRAPPERS
+   ========================================= */
+
+.file-manager-shell {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.file-manager-container,
+.file-manager-main-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
+
+.file-manager-right-stack {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    width: 100%;
+}
+
+.file-manager-right-stack > * {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   FEATURE CARDS
+   ========================================= */
+
+.file-manager-features {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.file-manager-feature-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid rgba(199, 154, 50, 0.18);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%);
+    box-shadow:
+        var(--fm-shadow-sm),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+    min-width: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    text-align: left;
+}
+
+.file-manager-feature-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(199, 154, 50, 0.42);
+    box-shadow:
+        var(--fm-shadow-md),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    background: linear-gradient(180deg, #fffefb 0%, #fff6e8 100%);
+}
+
+.file-manager-feature-card:focus-visible {
+    outline: none;
+    border-color: rgba(199, 154, 50, 0.58);
+    box-shadow:
+        0 0 0 4px rgba(199, 154, 50, 0.12),
+        var(--fm-shadow-md);
+}
+
+.file-manager-feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 12px 22px rgba(79, 57, 18, 0.14);
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.file-manager-feature-card:nth-child(1) .file-manager-feature-icon {
+    background: linear-gradient(135deg, #d8af4e, #b8811d);
+}
+
+.file-manager-feature-card:nth-child(2) .file-manager-feature-icon {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.file-manager-feature-card:nth-child(3) .file-manager-feature-icon {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+
+.file-manager-feature-card:nth-child(4) .file-manager-feature-icon {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.file-manager-feature-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.file-manager-feature-copy strong,
+.file-manager-feature-copy span {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.file-manager-feature-copy strong {
+    color: var(--fm-text);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.file-manager-feature-copy span {
+    color: var(--fm-text-soft);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+/* =========================================
+   SEARCH BAR
+   ========================================= */
+
+.file-manager-search {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, rgba(255, 252, 244, 0.97), rgba(255, 248, 234, 0.92));
+    border: 1px solid var(--fm-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(79, 57, 18, 0.05);
+    width: 100%;
+}
+
+.file-manager-search input {
+    min-width: 280px;
+    flex: 1 1 320px;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid rgba(199, 154, 50, 0.22);
+    border-radius: 15px;
+    background: #fffdf8;
+    color: var(--fm-text);
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        transform 0.18s ease;
+}
+
+.file-manager-search input:focus {
+    border-color: rgba(199, 154, 50, 0.58);
+    box-shadow: 0 0 0 4px rgba(199, 154, 50, 0.12);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.file-manager-search input::placeholder {
+    color: #a08b67;
+}
+
+/* =========================================
+   PRIMARY PANELS
+   ========================================= */
+
+.file-browser,
+.file-editor,
+.file-folder-preview-panel,
+.file-operations-panel {
+    background: var(--fm-surface);
+    border: 1px solid var(--fm-border);
+    border-radius: 24px;
+    box-shadow:
+        var(--fm-shadow-md),
+        0 2px 10px rgba(79, 57, 18, 0.04);
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.file-browser::before,
+.file-editor::before,
+.file-folder-preview-panel::before,
+.file-operations-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        rgba(199, 154, 50, 0.95),
+        rgba(232, 202, 126, 0.92),
+        rgba(199, 154, 50, 0.95)
+    );
+    pointer-events: none;
+    z-index: 3;
+}
+
+.file-browser {
+    padding: 0;
+    min-height: 680px;
+    display: flex;
+    flex-direction: column;
+}
+
+.file-editor {
+    min-height: 680px;
+    display: flex;
+    flex-direction: column;
+}
+
+.file-folder-preview-panel,
+.file-operations-panel {
+    padding: 0;
+    min-width: 0;
+}
+
+.file-operations-panel.is-hidden {
+    display: none;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.editor-header,
+.file-folder-preview-head,
+.file-operations-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px;
+    background: linear-gradient(180deg, rgba(255, 251, 241, 0.97), rgba(255, 247, 229, 0.9));
+    border-bottom: 1px solid rgba(199, 154, 50, 0.14);
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+}
+
+.file-editor .editor-header,
+.file-operations-panel .file-operations-head {
+    background: linear-gradient(180deg, rgba(255, 250, 238, 0.96), rgba(255, 246, 226, 0.9));
+}
+
+.editor-header h3,
+.file-folder-preview-head h3,
+.file-operations-head h3 {
+    margin: 0 0 6px;
+    color: var(--fm-text);
+    font-size: 1.16rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.editor-header .admin-muted,
+.file-folder-preview-head .admin-muted,
+.file-operations-head .admin-muted {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--fm-text-soft);
+    max-width: 760px;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   TREE / BROWSER
+   ========================================= */
+
+.file-tree-wrapper,
+.file-list {
+    display: grid;
+    gap: 10px;
+}
+
+.file-tree-wrapper {
+    padding: 22px;
+    overflow: auto;
+    flex: 1;
+    background: linear-gradient(180deg, rgba(255, 254, 250, 0.95), rgba(255, 250, 240, 0.96));
+}
+
+.file-list {
+    padding: 22px;
+}
+
+.file-root-files {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.file-tree-list,
+.file-tree-subfiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.file-tree-list {
+    display: grid;
+    gap: 10px;
+}
+
+.file-tree-item {
+    display: grid;
+    gap: 8px;
+}
+
+.file-tree-file-item {
+    list-style: none;
+}
+
+.file-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-tree-folder,
+.file-tree-file,
+.file-item-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.18s ease,
+        box-shadow 0.22s ease;
+}
+
+.file-tree-folder,
+.file-tree-file {
+    padding: 12px 14px;
+    border: 1px solid rgba(199, 154, 50, 0.18);
+    border-radius: 16px;
+    background: rgba(255, 253, 248, 0.96);
+    box-shadow: 0 2px 8px rgba(79, 57, 18, 0.03);
+    position: relative;
+}
+
+.file-tree-folder:hover,
+.file-tree-file:hover,
+.file-item:hover {
+    background: linear-gradient(135deg, rgba(255, 248, 233, 0.96), rgba(255, 253, 248, 1));
+    border-color: rgba(199, 154, 50, 0.36);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(79, 57, 18, 0.08);
+}
+
+.file-tree-folder.is-open {
+    border-color: rgba(199, 154, 50, 0.45);
+    background: linear-gradient(135deg, rgba(214, 181, 95, 0.14), rgba(255, 250, 238, 0.99));
+    box-shadow:
+        0 12px 24px rgba(79, 57, 18, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.file-tree-folder.is-focused {
+    border-color: rgba(199, 154, 50, 0.55);
+    background: linear-gradient(135deg, rgba(214, 181, 95, 0.18), rgba(255, 247, 226, 0.99));
+    box-shadow:
+        0 14px 28px rgba(79, 57, 18, 0.1),
+        0 0 0 1px rgba(199, 154, 50, 0.08);
+}
+
+.file-tree-file.is-selected,
+.file-item.is-selected {
+    border-color: rgba(14, 165, 233, 0.38);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(255, 250, 238, 0.99));
+    box-shadow:
+        0 14px 28px rgba(79, 57, 18, 0.1),
+        0 0 0 1px rgba(14, 165, 233, 0.08);
+}
+
+.file-tree-folder.is-open::after,
+.file-tree-folder.is-focused::after,
+.file-tree-file.is-selected::after,
+.file-item.is-selected::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(199, 154, 50, 1), rgba(232, 202, 126, 0.9));
+}
+
+.file-tree-file.is-selected::after {
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.95), rgba(103, 183, 255, 0.9));
+}
+
+.file-tree-folder i,
+.file-tree-file i,
+.file-item i {
+    color: var(--fm-gold);
+    font-size: 16px;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.file-tree-file i {
+    color: var(--fm-blue);
+}
+
+.file-tree-folder span,
+.file-tree-file span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 650;
+    color: var(--fm-text);
+    line-height: 1.45;
+}
+
+.file-tree-subfiles {
+    display: grid;
+    gap: 8px;
+    margin-left: 18px;
+    padding-left: 16px;
+    border-left: 1px dashed rgba(199, 154, 50, 0.35);
+    position: relative;
+}
+
+.file-tree-subfiles .file-tree-file {
+    background: #fffefb;
+}
+
+.file-tree-subfiles .file-tree-file:hover {
+    background: linear-gradient(135deg, rgba(255, 248, 233, 0.92), rgba(255, 254, 249, 1));
+}
+
+/* =========================================
+   FOLDER PREVIEW PANEL
+   ========================================= */
+
+.file-folder-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(199, 154, 50, 0.12);
+    color: var(--fm-gold-deep);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid rgba(199, 154, 50, 0.16);
+}
+
+.file-folder-items {
+    display: grid;
+    gap: 12px;
+    padding: 22px 24px 24px;
+    max-height: 560px;
+    overflow: auto;
+}
+
+.file-folder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(199, 154, 50, 0.14);
+    background: #fffdfa;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    text-decoration: none;
+    box-shadow: var(--fm-shadow-xs);
+}
+
+.file-folder-item:hover {
+    background: #fcf7ea;
+    border-color: rgba(199, 154, 50, 0.28);
+    transform: translateY(-1px);
+    box-shadow: var(--fm-shadow-sm);
+}
+
+.file-folder-item-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.file-folder-item-main i {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(199, 154, 50, 0.12);
+    color: var(--fm-gold-deep);
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.file-folder-item.is-file .file-folder-item-main i {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
+}
+
+.file-folder-item-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.file-folder-item-copy strong,
+.file-folder-item-copy span {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.file-folder-item-copy strong {
+    color: var(--fm-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.file-folder-item-copy span {
+    color: var(--fm-text-soft);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.file-folder-item-meta {
+    color: var(--fm-text-soft);
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: right;
+    flex-shrink: 0;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FILE CARDS
+   ========================================= */
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 15px;
+    border: 1px solid rgba(199, 154, 50, 0.18);
+    border-radius: 18px;
+    background: #fffdf8;
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.18s ease,
+        box-shadow 0.22s ease;
+    box-shadow: 0 2px 8px rgba(79, 57, 18, 0.03);
+}
+
+.file-item-link {
+    flex: 1;
+}
+
+.file-item-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+}
+
+.file-item-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.file-item-copy strong,
+.file-item-copy small {
+    overflow-wrap: anywhere;
+}
+
+.file-item-copy strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fm-text);
+    line-height: 1.4;
+}
+
+.file-item-copy small {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--fm-text-soft);
+}
+
+.file-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+
+.file-empty-state,
+.file-editor-placeholder {
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--fm-text-soft);
+}
+
+.file-editor-placeholder {
+    border: 1px dashed rgba(199, 154, 50, 0.22);
+    border-radius: 18px;
+    margin: 22px 24px 24px;
+    background: linear-gradient(135deg, rgba(214, 181, 95, 0.08), rgba(255, 250, 238, 0.98));
+}
+
+.file-empty-state i,
+.file-editor-placeholder i {
+    font-size: 34px;
+    color: rgba(199, 154, 50, 0.88);
+}
+
+.file-empty-state h4,
+.file-editor-placeholder h4 {
+    margin: 0 0 8px;
+    color: var(--fm-text);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.file-empty-state p,
+.file-editor-placeholder p {
+    margin: 0;
+    max-width: 460px;
+    line-height: 1.65;
+    color: var(--fm-text-soft);
+}
+
+/* =========================================
+   FORMS / PANELS
+   ========================================= */
+
+.file-editor-form,
+.file-create-form,
+.file-delete-form,
+.file-editor .admin-form,
+.file-operations-panel .admin-form {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.file-editor .admin-grid,
+.file-operations-panel .admin-grid {
+    padding: 22px 24px 24px;
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.file-editor .admin-form,
+.file-delete-form,
+.file-operations-panel .admin-form {
+    padding: 22px 24px 24px;
+}
+
+.file-editor .admin-grid .admin-form,
+.file-editor .admin-grid .file-delete-form,
+.file-operations-panel .admin-grid .admin-form,
+.file-operations-panel .admin-grid .file-delete-form {
+    padding: 18px;
+    border: 1px solid rgba(199, 154, 50, 0.16);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 252, 245, 0.96), rgba(255, 248, 235, 0.92));
+    box-shadow:
+        0 8px 20px rgba(79, 57, 18, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.file-editor .admin-grid .admin-form:hover,
+.file-editor .admin-grid .file-delete-form:hover,
+.file-operations-panel .admin-grid .admin-form:hover,
+.file-operations-panel .admin-grid .file-delete-form:hover {
+    border-color: rgba(199, 154, 50, 0.28);
+    box-shadow:
+        0 14px 28px rgba(79, 57, 18, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.file-editor-form {
+    padding: 22px 24px 24px;
+    flex: 1;
+}
+
+.file-editor-form label,
+.file-create-form label,
+.file-editor .admin-form label,
+.file-operations-panel .admin-form label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fm-text);
+    margin-bottom: -8px;
+    letter-spacing: 0.01em;
+}
+
+.file-editor-form input[type="text"],
+.file-create-form input[type="text"],
+.file-editor .admin-form input[type="text"],
+.file-editor .admin-form input[type="file"],
+.file-operations-panel .admin-form input[type="text"],
+.file-operations-panel .admin-form input[type="file"],
+.file-editor .admin-form textarea,
+.file-operations-panel .admin-form textarea,
+.file-operations-panel .admin-form select {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid rgba(199, 154, 50, 0.2);
+    border-radius: 16px;
+    background: #fffdf8;
+    color: var(--fm-text);
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        transform 0.18s ease;
+    box-sizing: border-box;
+    display: block;
+}
+
+.file-editor-form input[type="text"],
+.file-create-form input[type="text"],
+.file-editor .admin-form input[type="text"],
+.file-operations-panel .admin-form input[type="text"],
+.file-operations-panel .admin-form select {
+    min-height: 50px;
+    padding: 0 16px;
+}
+
+.file-editor .admin-form input[type="file"],
+.file-operations-panel .admin-form input[type="file"] {
+    padding: 12px 14px;
+    min-height: auto;
+}
+
+.file-editor-form input[type="text"]:focus,
+.file-create-form input[type="text"]:focus,
+.file-editor .admin-form input[type="text"]:focus,
+.file-editor .admin-form input[type="file"]:focus,
+.file-operations-panel .admin-form input[type="text"]:focus,
+.file-operations-panel .admin-form input[type="file"]:focus,
+.file-editor .admin-form textarea:focus,
+.file-operations-panel .admin-form textarea:focus,
+.file-operations-panel .admin-form select:focus {
+    border-color: rgba(199, 154, 50, 0.55);
+    box-shadow: 0 0 0 4px rgba(199, 154, 50, 0.12);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   WORKSPACE ACTIONS PANEL FULL WIDTH FIX
+   ========================================= */
+
+#file-actions-panel {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+#file-actions-panel .admin-grid {
+    width: 100%;
+    min-width: 0;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+#file-actions-panel .admin-grid > *,
+#file-actions-panel #manage-folders,
+#file-actions-panel #create-file,
+#file-actions-panel #create-folder,
+#file-actions-panel #upload-file {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#file-actions-panel #manage-folders {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+#file-actions-panel form {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#file-actions-panel input,
+#file-actions-panel textarea,
+#file-actions-panel select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#file-actions-panel .editor-actions,
+#file-actions-panel .file-editor-actions {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+/* =========================================
+   WORKSPACE TEXT BLACK FIX
+   ========================================= */
+
+#file-actions-panel,
+#file-actions-panel .file-operations-head,
+#file-actions-panel .admin-grid,
+#file-actions-panel .admin-form,
+#file-actions-panel .file-delete-form,
+#file-actions-panel .file-create-form,
+#file-actions-panel #manage-folders,
+#file-actions-panel #create-file,
+#file-actions-panel #create-folder,
+#file-actions-panel #upload-file {
+    color: #111111 !important;
+}
+
+#file-actions-panel h1,
+#file-actions-panel h2,
+#file-actions-panel h3,
+#file-actions-panel h4,
+#file-actions-panel h5,
+#file-actions-panel h6,
+#file-actions-panel p,
+#file-actions-panel span,
+#file-actions-panel strong,
+#file-actions-panel small,
+#file-actions-panel label,
+#file-actions-panel li,
+#file-actions-panel div {
+    color: #111111;
+}
+
+#file-actions-panel .admin-muted,
+#file-actions-panel .file-operations-head .admin-muted,
+#file-actions-panel .file-folder-item-copy span,
+#file-actions-panel .file-item-copy small {
+    color: #5f5b52 !important;
+}
+
+#file-actions-panel input[type="text"],
+#file-actions-panel input[type="file"],
+#file-actions-panel textarea,
+#file-actions-panel select {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+    border-color: rgba(199, 154, 50, 0.22) !important;
+}
+
+#file-actions-panel input[type="text"]::placeholder,
+#file-actions-panel textarea::placeholder {
+    color: #7b7367 !important;
+    -webkit-text-fill-color: #7b7367 !important;
+}
+
+#file-actions-panel input[type="text"]:focus,
+#file-actions-panel input[type="file"]:focus,
+#file-actions-panel textarea:focus,
+#file-actions-panel select:focus {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+    background: #ffffff !important;
+}
+
+/* =========================================
+   BLACK CODE EDITOR PANEL
+   ========================================= */
+
+.file-editor-textarea {
+    width: 100%;
+    min-height: 560px;
+    padding: 22px 24px;
+    border: 1px solid var(--fm-editor-border);
+    border-radius: 20px;
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    resize: vertical;
+    background: linear-gradient(180deg, rgba(23, 35, 58, 0.98), rgba(11, 18, 32, 1));
+    color: var(--fm-editor-text) !important;
+    -webkit-text-fill-color: var(--fm-editor-text);
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+    box-shadow: var(--fm-editor-shadow);
+    caret-color: var(--fm-editor-accent);
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+    box-sizing: border-box;
+}
+
+.file-editor-textarea::placeholder {
+    color: var(--fm-editor-text-soft);
+    -webkit-text-fill-color: var(--fm-editor-text-soft);
+}
+
+.file-editor-textarea:focus {
+    border-color: rgba(244, 201, 107, 0.48);
+    box-shadow:
+        var(--fm-editor-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.02),
+        0 16px 36px rgba(5, 10, 18, 0.26);
+    background: linear-gradient(180deg, rgba(26, 39, 63, 0.99), rgba(12, 19, 34, 1));
+    color: #f4f8fc !important;
+    -webkit-text-fill-color: #f4f8fc;
+}
+
+.file-editor-form .file-editor-textarea,
+.file-create-form .file-editor-textarea {
+    min-height: 560px;
+}
+
+.file-editor-textarea::selection {
+    background: var(--fm-editor-selection);
+    color: #fff7dc;
+}
+
+/* =========================================
+   DARK CODE LOOK HELPERS
+   ========================================= */
+
+.file-editor-form,
+.file-operations-panel .file-editor-form {
+    background: linear-gradient(180deg, rgba(255, 252, 245, 0.96), rgba(255, 248, 235, 0.92));
+}
+
+#file-code-panel {
+    background: linear-gradient(180deg, rgba(18, 27, 46, 0.97), rgba(10, 16, 29, 0.99));
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 18px 42px rgba(5, 10, 18, 0.22),
+        0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+#file-code-panel::before {
+    background: linear-gradient(
+        90deg,
+        rgba(244, 201, 107, 0.95),
+        rgba(103, 183, 255, 0.88),
+        rgba(124, 236, 255, 0.88),
+        rgba(244, 201, 107, 0.95)
+    );
+}
+
+#file-code-panel .file-operations-head {
+    background: linear-gradient(180deg, rgba(20, 31, 52, 0.98), rgba(15, 23, 42, 0.97));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#file-code-panel .file-operations-head h3 {
+    color: #f8e7ba;
+}
+
+#file-code-panel .file-operations-head .admin-muted {
+    color: #97aac0;
+}
+
+#file-code-panel .file-editor-form,
+#file-code-panel .admin-form,
+#file-code-panel .file-delete-form {
+    background: transparent !important;
+    color: #dbe7f3;
+}
+
+#file-code-panel label,
+#file-code-panel .file-editor-form label,
+#file-code-panel .admin-form label,
+#file-code-panel .file-delete-form label {
+    color: #d8e4f0 !important;
+}
+
+#file-code-panel p,
+#file-code-panel span,
+#file-code-panel small,
+#file-code-panel strong {
+    color: inherit;
+}
+
+#file-code-panel input[type="text"],
+#file-code-panel input[type="search"],
+#file-code-panel input[type="url"],
+#file-code-panel input[type="email"],
+#file-code-panel input[type="password"] {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    color: #e7f0f8 !important;
+    -webkit-text-fill-color: #e7f0f8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+#file-code-panel input[type="text"]::placeholder,
+#file-code-panel input[type="search"]::placeholder,
+#file-code-panel input[type="url"]::placeholder,
+#file-code-panel input[type="email"]::placeholder,
+#file-code-panel input[type="password"]::placeholder {
+    color: #91a6bb;
+    -webkit-text-fill-color: #91a6bb;
+}
+
+#file-code-panel input[type="text"]:focus,
+#file-code-panel input[type="search"]:focus,
+#file-code-panel input[type="url"]:focus,
+#file-code-panel input[type="email"]:focus,
+#file-code-panel input[type="password"]:focus {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(244, 201, 107, 0.45) !important;
+    box-shadow: 0 0 0 4px rgba(244, 201, 107, 0.1);
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff;
+}
+
+#file-code-panel textarea,
+#file-code-panel .file-editor-textarea {
+    background: linear-gradient(180deg, rgba(23, 35, 58, 0.98), rgba(11, 18, 32, 1)) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    color: var(--fm-editor-text) !important;
+    -webkit-text-fill-color: var(--fm-editor-text) !important;
+    opacity: 1 !important;
+}
+
+#file-code-panel textarea:focus,
+#file-code-panel .file-editor-textarea:focus {
+    color: #f4f8fc !important;
+    -webkit-text-fill-color: #f4f8fc !important;
+    background: linear-gradient(180deg, rgba(26, 39, 63, 0.99), rgba(12, 19, 34, 1)) !important;
+}
+
+#file-code-panel textarea::placeholder,
+#file-code-panel .file-editor-textarea::placeholder {
+    color: #8fa4ba !important;
+    -webkit-text-fill-color: #8fa4ba !important;
+}
+
+#file-code-panel .admin-btn.secondary,
+#file-code-panel .admin-btn.primary,
+#file-code-panel .admin-btn.danger {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+#file-code-panel hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* optional code tone helpers for future blocks */
+.fm-code,
+.fm-code .token {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", "Courier New", monospace;
+}
+
+.fm-code .token.keyword { color: var(--fm-editor-purple); }
+.fm-code .token.string { color: var(--fm-editor-green); }
+.fm-code .token.function { color: var(--fm-editor-blue); }
+.fm-code .token.variable { color: var(--fm-editor-cyan); }
+.fm-code .token.number { color: var(--fm-editor-orange); }
+.fm-code .token.comment { color: var(--fm-editor-text-soft); }
+.fm-code .token.operator { color: var(--fm-editor-yellow); }
+.fm-code .token.tag { color: var(--fm-editor-red); }
+
+/* =========================================
+   SECTION DIVIDERS
+   ========================================= */
+
+.file-editor hr,
+.file-operations-panel hr {
+    margin: 0 24px;
+    border: 0;
+    border-top: 1px solid rgba(199, 154, 50, 0.14);
+}
+
+/* =========================================
+   BUTTONS AREA
+   ========================================= */
+
+.file-editor-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+.admin-btn.small {
+    padding: 7px 13px;
+    font-size: 12px;
+    min-height: auto;
+    border-radius: 12px;
+}
+
+/* =========================================
+   SCROLL TARGET
+   ========================================= */
+
+.file-editor-anchor-target {
+    scroll-margin-top: 96px;
+}
+
+/* =========================================
+   SCROLLBARS
+   ========================================= */
+
+.file-tree-wrapper::-webkit-scrollbar,
+.file-editor-textarea::-webkit-scrollbar,
+.file-folder-items::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.file-tree-wrapper::-webkit-scrollbar-thumb,
+.file-folder-items::-webkit-scrollbar-thumb {
+    background: rgba(199, 154, 50, 0.35);
+    border-radius: 999px;
+}
+
+.file-tree-wrapper::-webkit-scrollbar-track,
+.file-folder-items::-webkit-scrollbar-track {
+    background: rgba(199, 154, 50, 0.08);
+    border-radius: 999px;
+}
+
+.file-editor-textarea::-webkit-scrollbar-thumb {
+    background: rgba(244, 201, 107, 0.32);
+    border-radius: 999px;
+}
+
+.file-editor-textarea::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+}
+
+/* Firefox */
+.file-tree-wrapper,
+.file-editor-textarea,
+.file-folder-items {
+    scrollbar-width: thin;
+}
+
+.file-tree-wrapper,
+.file-folder-items {
+    scrollbar-color: rgba(199, 154, 50, 0.35) rgba(199, 154, 50, 0.08);
+}
+
+.file-editor-textarea {
+    scrollbar-color: rgba(244, 201, 107, 0.32) rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1280px) {
+    .file-manager-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1200px) {
+    .file-manager-container,
+    .file-manager-main-layout {
+        grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .file-editor-textarea,
+    .file-editor-form .file-editor-textarea,
+    .file-create-form .file-editor-textarea {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 980px) {
+    .file-manager-container,
+    .file-manager-main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .file-browser,
+    .file-editor,
+    .file-folder-preview-panel,
+    .file-operations-panel {
+        border-radius: 20px;
+        min-height: auto;
+    }
+
+    .file-tree-wrapper,
+    .file-list,
+    .file-editor-form,
+    .file-create-form,
+    .file-delete-form,
+    .file-editor .admin-form,
+    .file-editor .admin-grid,
+    .file-operations-panel .admin-form,
+    .file-operations-panel .admin-grid,
+    .file-folder-items {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .editor-header,
+    .file-folder-preview-head,
+    .file-operations-head {
+        padding: 18px;
+    }
+
+    .file-editor-textarea,
+    .file-editor-form .file-editor-textarea,
+    .file-create-form .file-editor-textarea {
+        min-height: 400px;
+    }
+
+    .file-editor hr,
+    .file-operations-panel hr {
+        margin: 0 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .file-manager-features {
+        grid-template-columns: 1fr;
+    }
+
+    .file-manager-search {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .file-manager-search input {
+        min-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .editor-header,
+    .file-folder-preview-head,
+    .file-operations-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .editor-actions,
+    .file-editor-actions,
+    .file-actions {
+        width: 100%;
+    }
+
+    .file-item,
+    .file-folder-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .file-item-main,
+    .file-folder-item-main {
+        align-items: flex-start;
+    }
+
+    .file-folder-item-meta {
+        text-align: left;
+        white-space: normal;
+    }
+
+    .file-tree-folder,
+    .file-tree-file {
+        padding: 11px 12px;
+        border-radius: 14px;
+    }
+
+    .file-tree-subfiles {
+        margin-left: 10px;
+        padding-left: 10px;
+    }
+
+    .file-editor-form,
+    .file-create-form {
+        gap: 16px;
+    }
+
+    .file-editor-textarea,
+    .file-editor-form .file-editor-textarea,
+    .file-create-form .file-editor-textarea {
+        min-height: 320px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .file-browser::before,
+    .file-editor::before,
+    .file-folder-preview-panel::before,
+    .file-operations-panel::before {
+        height: 3px;
+    }
+
+    .file-editor .admin-grid .admin-form,
+    .file-editor .admin-grid .file-delete-form,
+    .file-operations-panel .admin-grid .admin-form,
+    .file-operations-panel .admin-grid .file-delete-form {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .file-editor-placeholder {
+        margin: 18px;
+    }
+}

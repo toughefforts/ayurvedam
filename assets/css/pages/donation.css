@@ -1,0 +1,138 @@
+/* ================= PAGE HEADER ================= */
+.donor-hero{
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.64));
+  padding:100px 20px;
+  text-align:center;
+  color:#fff;
+
+  /* NEW ADDITIONS */
+  min-height: 450px;          /* Increased height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;    /* Vertical center */
+  align-items: center;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.donor-hero h1{
+  font-size:2.8rem;
+  margin-bottom:20px;
+}
+
+.donor-hero p{
+  max-width:750px;
+  margin:auto;
+  opacity:.95;
+  font-size:1.1rem;
+}
+
+/* ================= SECTION ================= */
+.donor-section{
+  max-width:1200px;
+  margin:100px auto;
+  padding:0 20px;
+  display:flex;
+  flex-direction:column;
+  gap:80px;
+}
+
+/* ================= CARD ================= */
+.donor-card{
+  display:flex;
+  align-items:center;
+  gap:60px;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+  overflow:hidden;
+  transition:.4s ease;
+}
+
+.donor-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 80px rgba(0,0,0,.12);
+}
+
+/* IMAGE SIZE SAME AS BEFORE */
+.donor-card img{
+  width:40%;
+  height:420px;
+  object-fit:contain;
+  border-radius:20px;
+  margin:30px;
+}
+
+/* ================= CONTENT ================= */
+.donor-content{
+  flex:1;
+  padding:0px 30px 60px 0; 
+}
+
+.donor-content h2{
+  font-size:1.8rem;
+  margin-bottom:20px;
+  color:#00695c;
+}
+
+.donor-content p{
+  font-size:1rem;
+  line-height:1.7;
+  margin-bottom:30px;
+  color:#555;
+}
+
+/* ================= BUTTON ================= */
+.btn-donor{
+  display:inline-block;
+  padding:14px 32px;
+  background:linear-gradient(135deg,#c62828,#e53935);
+  color:#fff;
+  text-decoration:none;
+  border-radius:50px;
+  font-weight:600;
+  transition:.3s ease;
+  box-shadow:0 12px 30px rgba(198,40,40,.35);
+}
+
+.btn-donor:hover{
+  transform:translateY(-3px);
+  box-shadow:0 20px 50px rgba(198,40,40,.5);
+}
+
+/* ================= REVERSE CARD ================= */
+.reverse{
+  flex-direction:row-reverse;
+}
+
+.reverse .donor-content{
+  padding:50px 0 50px 50px;
+  text-align:left;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+
+  .donor-hero{
+    min-height: 420px; /* Smaller hero on mobile */
+  }
+
+  .donor-card,
+  .reverse{
+    flex-direction:column;
+  }
+
+  .donor-card img{
+    width:100%;
+    height:280px;
+    margin:0;
+    border-radius:20px 20px 0 0;
+  }
+
+  .donor-content{
+    padding:30px;
+  }
+}

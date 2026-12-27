@@ -1,0 +1,508 @@
+/* ==========================================================
+   COMMON MODAL STYLES - Enhanced Design
+   ========================================================== */
+
+/* CSS Variables - Admin Theme */
+:root {
+    --admin-gold: #c79a32;
+    --admin-gold-deep: #8f6820;
+    --admin-text: #4a3c14;
+    --admin-muted: #8b7355;
+    --admin-border: #d4c4b0;
+    --admin-bg: #fffdf8;
+    --admin-success: #2f8f57;
+    --admin-danger: #bb453f;
+    --admin-warning: #b77b16;
+}
+
+/* ==========================================================
+   MODAL OVERLAY & CONTAINER
+   ========================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    max-width: 800px;
+    max-height: 90vh;
+    width: 100%;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+    border: 2px solid rgba(199, 154, 50, 0.2);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================
+   MODAL HEADER
+   ========================================================== */
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, var(--admin-gold), var(--admin-gold-deep));
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" text-anchor="middle" font-size="40" fill="rgba(255,255,255,0.1)">+</text></svg>') repeat;
+    background-size: 60px 60px;
+    background-position: center;
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-header button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-header button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================
+   MODAL BODY
+   ========================================================== */
+
+.modal-body {
+    padding: 32px 28px;
+    max-height: calc(90vh - 160px);
+    overflow-y: auto;
+    background: #fff;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--admin-gold), var(--admin-gold-deep));
+    border-radius: 10px;
+}
+
+/* ==========================================================
+   MODAL FOOTER
+   ========================================================== */
+
+.modal-footer {
+    padding: 20px 28px;
+    background: #f8f9fa;
+    border-top: 1px solid var(--admin-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* ==========================================================
+   PATIENT DETAILS GRID
+   ========================================================== */
+
+.patient-details-grid {
+    display: grid;
+    gap: 32px;
+}
+
+.detail-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--admin-border);
+}
+
+.detail-section h4 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--admin-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--admin-border);
+}
+
+.detail-section h4 i {
+    color: var(--admin-gold);
+    font-size: 18px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row label {
+    font-weight: 600;
+    color: var(--admin-text);
+    margin-right: 12px;
+    min-width: 120px;
+}
+
+.detail-row span {
+    color: var(--admin-muted);
+    flex: 1;
+    text-align: right;
+}
+
+.detail-row .status-badge {
+    margin: 0;
+}
+
+/* ==========================================================
+   MESSAGE STYLES
+   ========================================================== */
+
+.admin-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    margin: 0 0 20px 0;
+    border-radius: 12px;
+    font-weight: 500;
+    animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid;
+}
+
+.admin-message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: messageShimmer 3s infinite;
+}
+
+@keyframes messageShimmer {
+    0% { left: -100%; }
+    20%, 100% { left: 100%; }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.admin-message.success {
+    background: linear-gradient(135deg, rgba(47, 143, 87, 0.1), rgba(47, 143, 87, 0.05));
+    color: var(--admin-success);
+    border-left-color: var(--admin-success);
+    box-shadow: 0 4px 15px rgba(47, 143, 87, 0.15);
+}
+
+.admin-message.error {
+    background: linear-gradient(135deg, rgba(187, 69, 63, 0.1), rgba(187, 69, 63, 0.05));
+    color: var(--admin-danger);
+    border-left-color: var(--admin-danger);
+    box-shadow: 0 4px 15px rgba(187, 69, 63, 0.15);
+}
+
+.admin-message.info {
+    background: linear-gradient(135deg, rgba(199, 154, 50, 0.1), rgba(199, 154, 50, 0.05));
+    color: var(--admin-gold);
+    border-left-color: var(--admin-gold);
+    box-shadow: 0 4px 15px rgba(199, 154, 50, 0.15);
+}
+
+.admin-message i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.admin-message span {
+    flex: 1;
+    font-size: 14px;
+}
+
+.admin-message button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+}
+
+.admin-message button:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================
+   WARNING MESSAGE STYLES
+   ========================================================== */
+
+.warning-message {
+    background: rgba(187, 69, 63, 0.1);
+    border: 1px solid rgba(187, 69, 63, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--admin-danger);
+}
+
+.warning-message i {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.warning-message p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* ==========================================================
+   RESPONSIVE MODAL DESIGN
+   ========================================================== */
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 10px;
+    }
+    
+    .modal {
+        max-height: 95vh;
+        margin: 10px;
+    }
+    
+    .modal-header {
+        padding: 16px 20px;
+    }
+    
+    .modal-header h3 {
+        font-size: 16px;
+    }
+    
+    .modal-body {
+        padding: 20px 16px;
+        max-height: calc(95vh - 120px);
+    }
+    
+    .modal-footer {
+        padding: 16px 20px;
+        flex-direction: column;
+    }
+    
+    .modal-footer .admin-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .detail-section {
+        padding: 16px;
+    }
+    
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .detail-row label {
+        min-width: auto;
+        margin-right: 0;
+    }
+    
+    .detail-row span {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-overlay {
+        padding: 0.5rem;
+    }
+    
+    .modal {
+        width: 98%;
+        max-height: 98vh;
+        border-radius: 12px;
+    }
+    
+    .modal-header {
+        padding: 16px;
+    }
+    
+    .modal-header h3 {
+        font-size: 16px;
+        gap: 8px;
+    }
+    
+    .close-modal {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+    
+    .modal-body {
+        padding: 20px 16px;
+        max-height: calc(98vh - 100px);
+    }
+    
+    .detail-section {
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+    }
+    
+    .detail-section h4 {
+        font-size: 13px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    
+    .detail-row {
+        padding: 4px 0;
+        margin-bottom: 8px;
+    }
+    
+    .detail-row label {
+        font-size: 10px;
+    }
+    
+    .detail-row span {
+        font-size: 11px;
+    }
+    
+    .modal-footer {
+        padding: 16px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .modal {
+        width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+    
+    .modal-header {
+        padding: 12px;
+    }
+    
+    .modal-header h3 {
+        font-size: 14px;
+    }
+    
+    .modal-body {
+        padding: 16px 12px;
+        max-height: calc(100vh - 80px);
+    }
+    
+    .detail-section {
+        padding: 10px;
+    }
+    
+    .detail-section h4 {
+        font-size: 12px;
+    }
+    
+    .detail-row label {
+        font-size: 9px;
+    }
+    
+    .detail-row span {
+        font-size: 10px;
+    }
+}

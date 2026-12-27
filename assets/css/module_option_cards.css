@@ -1,0 +1,92 @@
+/* Match the action cards opened from dashboard modules to Patient Management. */
+:is(.admin-content, .rp-content .rp-module-section) :is(
+    .doctor-feature-card,
+    .appointment-feature-card,
+    .report-feature-card
+) {
+    min-height: 92px;
+    padding: 18px;
+    gap: 16px;
+    border: 1px solid rgba(199, 154, 50, 0.18);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%);
+    box-shadow: none;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+:is(.admin-content, .rp-content .rp-module-section) :is(
+    .doctor-feature-card.primary,
+    .appointment-feature-card.primary,
+    .report-feature-card.primary
+) {
+    background: linear-gradient(135deg, rgba(214, 181, 95, 0.22), rgba(255, 250, 238, 0.98));
+}
+
+:is(.admin-content, .rp-content .rp-module-section) :is(
+    .doctor-feature-card.danger,
+    .appointment-feature-card.danger,
+    .report-feature-card.danger
+) {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(255, 250, 238, 0.98));
+}
+
+:is(.admin-content, .rp-content .rp-module-section) :is(
+    .doctor-feature-card:hover,
+    .doctor-feature-card.is-active,
+    .appointment-feature-card:hover,
+    .appointment-feature-card.is-active,
+    .report-feature-card:hover,
+    .report-feature-card.is-active
+) {
+    transform: translateY(-3px);
+    border-color: rgba(199, 154, 50, 0.48);
+    box-shadow: 0 18px 32px rgba(79, 57, 18, 0.11);
+}
+
+:is(.admin-content, .rp-content .rp-module-section) :is(
+    .doctor-feature-card:focus-visible,
+    .appointment-feature-card:focus-visible,
+    .report-feature-card:focus-visible
+) {
+    outline: 3px solid rgba(143, 104, 32, 0.34);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    :is(.admin-content, .rp-content .rp-module-section) :is(
+        .doctor-feature-card,
+        .appointment-feature-card,
+        .report-feature-card
+    ) {
+        min-height: 84px;
+        padding: 15px;
+        gap: 13px;
+    }
+}
+
+/* The reception shell has existing module tint overrides marked important. */
+.rp-content .rp-module-section :is(.doctor-feature-card, .appointment-feature-card, .report-feature-card) {
+    border-color: rgba(199, 154, 50, 0.18) !important;
+    background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%) !important;
+    box-shadow: none !important;
+}
+.rp-content .rp-module-section :is(.doctor-feature-card.primary, .appointment-feature-card.primary, .report-feature-card.primary) {
+    background: linear-gradient(135deg, rgba(214, 181, 95, 0.22), rgba(255, 250, 238, 0.98)) !important;
+}
+.rp-content .rp-module-section :is(.doctor-feature-card.danger, .appointment-feature-card.danger, .report-feature-card.danger) {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(255, 250, 238, 0.98)) !important;
+}
+.rp-content .rp-module-section :is(.doctor-feature-card:hover, .doctor-feature-card:focus-visible, .doctor-feature-card.is-active, .appointment-feature-card:hover, .appointment-feature-card:focus-visible, .appointment-feature-card.is-active, .report-feature-card:hover, .report-feature-card:focus-visible, .report-feature-card.is-active) {
+    border-color: rgba(199, 154, 50, 0.48) !important;
+    box-shadow: 0 18px 32px rgba(79, 57, 18, 0.11) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.admin-content, .rp-content .rp-module-section) :is(
+        .doctor-feature-card,
+        .appointment-feature-card,
+        .report-feature-card
+    ) {
+        transition: none;
+    }
+}

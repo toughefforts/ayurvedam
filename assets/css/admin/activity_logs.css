@@ -1,0 +1,51 @@
+.activity-logs-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.activity-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.activity-summary-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-summary-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.activity-summary-card strong {
+    font-size: 28px;
+    line-height: 1;
+    color: #111827;
+}
+
+.activity-summary-card small {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.activity-log-table td {
+    vertical-align: top;
+}
+
+@media (max-width: 768px) {
+    .activity-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
